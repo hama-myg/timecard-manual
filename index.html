@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>iPadタイムカード・休暇申請 マニュアル</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background: #f5f7fb;
+      margin: 0;
+      padding: 24px;
+      color: #333;
+    }
+    h1, h2, h3 {
+      margin-top: 1.8em;
+      margin-bottom: 0.6em;
+    }
+    h1 { font-size: 1.9rem; }
+    h2 {
+      font-size: 1.4rem;
+      border-left: 6px solid #4f7cff;
+      padding-left: 10px;
+    }
+    h3 { font-size: 1.1rem; color: #4f7cff; }
+
+    .container { max-width: 1100px; margin: auto; }
+
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin: 20px 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    /* ===== 最重要ルール ===== */
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .rule {
+      background: #fff5f5;
+      border: 3px solid #ff6b6b;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+    .rule span { font-size: 2rem; display: block; margin-bottom: 6px; }
+
+    /* ===== セクション色分け ===== */
+    .daily h2 { border-color: #3498db; }
+    .daily .step { background: #ecf5ff; }
+
+    .first h2 { border-color: #95a5a6; }
+    .first .step { background: #f4f6f7; }
+
+    .leave h2 { border-color: #2ecc71; }
+    .leave .step { background: #eafaf1; }
+
+    /* ===== フロー ===== */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .step {
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .step span {
+      display: inline-block;
+      background: #4f7cff;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .step p { margin: 6px 0 0; font-size: 0.95rem; }
+
+    /* ===== スクリーンショット ===== */
+    .shot {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 14px;
+      margin-top: 10px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.06);
+      background: #fff;
+    }
+    .shot.tall { max-height: 360px; }
+    .shot.center { object-position: center; }
+    .shot.bottom { object-position: center bottom; }
+
+    .shotWrap {
+      margin-top: 12px;
+    }
+    .shotCap {
+      margin: 8px 0 0;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .note {
+      background: #fffbea;
+      border-left: 6px solid #f1c40f;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-top: 14px;
+    }
+
+    .check {
+      background: #eafaf1;
+      border-left: 6px solid #2ecc71;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-top: 14px;
+      font-weight: bold;
+    }
+
+    .ngok {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .ng { background: #fff5f5; border-left: 6px solid #e74c3c; padding: 14px; border-radius: 12px; }
+    .ok { background: #eafaf1; border-left: 6px solid #2ecc71; padding: 14px; border-radius: 12px; }
+
+    .footer { text-align: center; font-size: 0.85rem; color: #777; margin: 50px 0 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📱 iPad タイムカード・休暇申請 マニュアル</h1>
+
+    <!-- 最重要ルール -->
+    <div class="card">
+      <h2>最重要ルール（必ず守ってください）</h2>
+      <div class="rules">
+        <div class="rule"><span>🟢🟡🔴</span>出勤・休憩開始・休憩終了・退勤<br>すべて打刻</div>
+        <div class="rule"><span>❌</span>パスワードは保存しない</div>
+        <div class="rule"><span>🔑</span>社員番号3桁でログイン</div>
+      </div>
+    </div>
+
+    <!-- 毎日 -->
+    <section class="daily">
+      <h2>① 毎日やる操作</h2>
+      <div class="card">
+        <div class="shotWrap">
+          <img class="shot" src="images/タイトルなし.png" alt="打刻画面（出勤・休憩開始・休憩終了・退勤）">
+          <p class="shotCap">画面イメージ：打刻（出勤・休憩開始・休憩終了・退勤）</p>
+        </div>
+        <div class="flow">
+          <div class="step"><span>1</span><p>出勤 をタップ</p></div>
+          <div class="step"><span>2</span><p>休憩に入るとき<br>休憩開始</p></div>
+          <div class="step"><span>3</span><p>休憩が終わったら<br>休憩終了</p></div>
+          <div class="step"><span>4</span><p>仕事が終わったら<br>退勤</p></div>
+        </div>
+        <div class="note">休憩は<strong>開始・終了の両方</strong>を必ず打刻してください。</div>
+      </div>
+    </section>
+
+  <!-- 初回 -->
+<section class="first">
+  <h2>② 最初の1回だけやる操作</h2>
+  <div class="card">
+    <div class="flow">
+
+      <div class="step">
+        <span>1</span>
+        <p>タイムカード → 自分の名前</p>
+        <img class="shot center" src="images/timecard.jpg" alt="タイムカード画面（名前を選ぶ）">
+      </div>
+
+      <div class="step">
+        <span>2</span>
+        <p>社員番号3桁でログイン</p>
+        <img class="shot center" src="images/2タイトルなし.jpg" alt="パスワード入力（社員番号3桁）">
+      </div>
+
+      <div class="step">
+        <span>3</span>
+        <p>新しいパスワードを設定</p>
+        <img class="shot tall" src="images/4タイトルなし.jpg" alt="パスワード変更画面">
+      </div>
+
+      <div class="step">
+        <span>4</span>
+        <p>パスワード保存<br><strong>しない</strong></p>
+        <img class="shot center" src="images/5タイトルなし.jpg" alt="パスワード保存確認（今はしない）">
+      </div>
+
+    </div>
+
+    <div class="note">
+      普段の操作（休暇申請など）では<strong>社員番号3桁</strong>でログインします。<br>
+      ※この「新しいパスワード」は、現時点では入力が必要になる場面が見当たらないため、気にしなくて大丈夫です。
+    </div>
+  </div>
+</section>
+
+
+    <!-- 休暇 -->
+    <section class="leave">
+      <h2>③ 休みたいときだけやる操作（休暇申請）</h2>
+      <div class="card">
+        <div class="flow">
+          <div class="step"><span>1</span><p>タイムカード → 自分の名前を選ぶ</p>
+            <img class="shot center" src="images/timecard.jpg" alt="タイムカード画面（名前を選ぶ）">
+          </div>
+          <div class="step"><span>2</span><p>社員番号3桁でログイン</p>
+            <img class="shot center" src="images/2タイトルなし.jpg" alt="パスワード入力（社員番号3桁）">
+          </div>
+          
+          <div class="step"><span>3</span><p>休みたい日付の横にある<br>三本線メニューをタップ</p>
+            <img class="shot" src="images/7タイトルなし.jpg" alt="日付の横の三本線メニュー">
+          </div>
+          <div class="step"><span>4</span><p>スケジュール申請 を選ぶ</p>
+            <img class="shot" src="images/8タイトルなし.jpg" alt="メニュー内のスケジュール申請">
+            <p class="shotCap">（メニュー内にあります）</p>
+          </div>
+          <div class="step"><span>5</span><p>休暇区分を選ぶ（有休）</p>
+            <img class="shot" src="images/10タイトルなし.jpg" alt="休暇区分の選択">
+          </div>
+          <div class="step"><span>6</span><p>取得単位を選ぶ<br>（全日／AM半休／PM半休）</p>
+            <img class="shot" src="images/11タイトルなし.jpg" alt="取得単位の選択（全日／AM半休／PM半休）">
+          </div>
+          <div class="step"><span>7</span><p>申請メッセージに「私用」</p>
+            <img class="shot" src="images/12タイトルなし.jpg" alt="申請メッセージに私用を入力">
+          </div>
+          <div class="step"><span>8</span><p>一番下の「スケジュール申請」を押す</p>
+            <img class="shot" src="images/15タイトルなし.jpg" alt="スケジュール申請ボタン">
+          </div>
+          <div class="step"><span>9</span><p>赤い「申」が出ているか確認</p>
+            <img class="shot" src="images/13タイトルなし.jpg" alt="赤い申の表示を確認">
+          </div>
+          <div class="step"><span>10</span><p>× を押して<br>タブを閉じる</p>
+            <p class="shotCap">※共有iPadなので、必ず閉じてから置いてください</p>
+          </div>
+        </div>
+        <div class="ngok">
+          <div class="ng">❌ タブを開いたまま置かない</div>
+          <div class="ok">⭕ タブを閉じてから iPad を置く</div>
+        </div>
+      </div>
+    </section>
+
+    <h2>④ 間違えたとき</h2>
+    <div class="card">
+      <p>自分でキャンセルせず、担当者へ連絡してください。</p>
+    </div>
+
+    <div class="footer">共有iPad運用を前提にした図解マニュアル</div>
+  </div>
+</body>
+</html>
